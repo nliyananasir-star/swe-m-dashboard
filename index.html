@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SWE-M HS-WIM Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="collapse-btn" id="collapseBtn" title="Hide / show sidebar">☰</button>
+        <div class="brand-block">
+          <div class="brand-logo">SWE-M</div>
+          <p>Smart Weigh-in-Motion Ecosystem</p>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-page="executive"><span>📊</span><b>Executive Overview</b></button>
+        <button class="nav-btn" data-page="live"><span>📡</span><b>Live Monitoring</b></button>
+        <button class="nav-btn" data-page="offender"><span>🚛</span><b>Offender Database</b></button>
+        <button class="nav-btn" data-page="maintenance"><span>🛠️</span><b>Maintenance Log</b></button>
+        <button class="nav-btn" id="downloadAssetBtn"><span>⬇️</span><b>Asset Health Report</b></button>
+      </nav>
+      <div class="system-card">
+        <div class="status-row"><span class="status-dot"></span><b>System Online</b></div>
+        <small>Sensor Code</small><p>SWE-M-WIM-KESAS-07</p>
+        <small>Highway</small><p>KESAS Expressway</p>
+        <small>Location</small><p>KM 18.4 Eastbound</p>
+      </div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>HS-WIM Predictive Road Maintenance Dashboard</h1>
+          <p>SWE-M | OPEX-Neutral Road Protection for ALR</p>
+        </div>
+        <div class="topbar-actions">
+          <button class="outline-btn" id="exportAuditBtn">Export Audit Report</button>
+          <button class="icon-btn" id="notifyBtn" title="Notifications">🔔<span id="notificationCount">0</span></button>
+          <div class="user-card"><div class="avatar">ALR</div><div><b>Aiman Hakimi</b><small>Highway Asset Manager</small></div></div>
+        </div>
+      </header>
+      <section class="page active-page" id="executive">
+        <div class="page-title"><h2>Executive Overview</h2><p>Simple decision view for ALR board, finance, and maintenance team.</p></div>
+        <div class="metric-grid">
+          <article class="metric-card"><span class="metric-icon green">🛣️</span><small>Remaining Road Life</small><h3><span id="remainingLife">18.0</span> years</h3><p>Road design target: <b id="designTarget">20</b> years</p></article>
+          <article class="metric-card"><span class="metric-icon blue">⚖️</span><small>Total ESAL Stress</small><h3><span id="esalStress">0</span></h3><p>Cumulative axle-road stress indicator</p></article>
+          <article class="metric-card warning-card"><span class="metric-icon orange">⚠️</span><small>Overload Violations</small><h3><span id="violationCount">0</span></h3><p>Detected loads exceed compliance threshold</p></article>
+          <article class="metric-card"><span class="metric-icon purple">💰</span><small>Cost Avoidance</small><h3>RM <span id="costAvoidance">0</span></h3><p>Estimated pavement preservation value</p></article>
+        </div>
+        <div class="two-column">
+          <section class="panel"><div class="panel-heading"><h3>Why ALR Needs SWE-M</h3><span class="tag">Pain Point → Solution</span></div><div class="pain-solution"><div><h4>Target User Pain Points</h4><ul><li>High annual pavement maintenance cost.</li><li>Manual observation for cracks and road damage.</li><li>Overloaded lorries accelerate KESAS road deterioration.</li></ul></div><div><h4>SWE-M Solution</h4><ul><li>Track vehicle weight entering the road using HS-WIM.</li><li>Flag overloaded lorry details: weight, plate, class, snapshot.</li><li>Estimate predictive maintenance based on vehicle load vs road design life.</li></ul></div></div></section>
+          <section class="panel"><div class="panel-heading"><h3>Simulation Logic</h3><span class="tag">Demo Mode</span></div><p class="simple-text">Since the system is not installed yet, this dashboard generates random vehicle records every few seconds. The data looks live, but it is clearly a demonstration.</p><div class="legend-row"><span class="pill safe">Safe</span><span class="pill warning">Warning</span><span class="pill critical">Critical</span></div></section>
+        </div>
+      </section>
+      <section class="page" id="live">
+        <div class="page-title"><h2>Live Monitoring</h2><p>Real-time HS-WIM detection stream and road-life degradation trend.</p></div>
+        <div class="two-column wide-left">
+          <section class="panel"><div class="panel-heading"><h3>Asset Life-Cycle Degradation</h3><span class="tag">Updated Live</span></div><div class="chart-wrapper"><svg id="lifeChart" viewBox="0 0 800 300" preserveAspectRatio="none"></svg></div></section>
+          <section class="panel"><div class="panel-heading"><h3>Live Detection Stream</h3><span class="tag live-tag">● Live</span></div><div class="table-wrap"><table><thead><tr><th>Plate No.</th><th>Axle Load</th><th>Class</th><th>Damage</th><th>Time</th></tr></thead><tbody id="liveTable"></tbody></table></div></section>
+        </div>
+      </section>
+      <section class="page" id="offender">
+        <div class="page-title"><h2>Offender Database</h2><p>Critical Offender Registry for enforcement and legal audit preparation.</p></div>
+        <section class="panel"><div class="panel-heading"><h3>Critical Offender Registry</h3><div class="button-group"><button class="primary-btn" id="generateEvidenceBtn">Generate Audit Evidence</button><button class="outline-btn" id="exportCsvBtn">Export Compliance Log</button></div></div><div class="table-wrap"><table><thead><tr><th>Plate Number</th><th>Peak Weight</th><th>Vehicle Class</th><th>Structural Impact</th><th>Violation Status</th></tr></thead><tbody id="offenderTable"></tbody></table></div></section>
+      </section>
+      <section class="page" id="maintenance">
+        <div class="page-title"><h2>Maintenance Log</h2><p>Interpretation of detected loading pattern and suggested pavement action.</p></div>
+        <div class="maintenance-grid">
+          <article class="panel action-card"><h3>Damage Contribution</h3><p>Calculated using the <b>Fourth Power Law</b>. A 19.2 kN load is not only “heavier” than 12 kN. It causes about <b>6.5× more damage</b> to the road base layer.</p><div class="formula-box">(19.2 / 12)<sup>4</sup> = 6.55×</div></article>
+          <article class="panel action-card"><h3>Preventive Maintenance Trigger</h3><p>When <b>Excess Fatigue</b> reaches <b>80%</b>, the system automatically triggers a <b>Micro-Sealing</b> work order to prevent subsurface water ingress.</p><div class="fatigue-meter"><div class="fatigue-fill" id="fatigueFill"></div></div><p class="fatigue-text">Current Excess Fatigue: <b><span id="fatiguePercent">0</span>%</b></p></article>
+          <article class="panel action-card"><h3>Latest Recommended Action</h3><p id="recommendedAction">Keep monitoring. Current simulated traffic is still below the preventive maintenance trigger.</p></article>
+        </div>
+        <section class="panel"><div class="panel-heading"><h3>Maintenance Event Log</h3><span class="tag">Auto Generated</span></div><div id="maintenanceLog" class="log-list"></div></section>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
